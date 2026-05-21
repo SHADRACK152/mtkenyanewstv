@@ -1,0 +1,1009 @@
+<div class="min-h-screen bg-[var(--color-bg-deep)] text-white font-[var(--font-body)]">
+
+  <!-- SECTION 1 — UTILITY BAR -->
+  <div class="h-12 bg-surface flex items-center justify-between px-4 md:px-6 lg:px-10 border-b border-subtle">
+    <button class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity bg-transparent border-0 p-0 text-left text-white" (click)="closeAuthorProfile()">
+      <!-- Logo placeholder -->
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 22H22L12 2Z" fill="white"/>
+        <path d="M12 8L7 18H17L12 8Z" fill="var(--color-accent-primary)"/>
+      </svg>
+      <span class="font-bold text-sm tracking-wider hidden md:inline-block">MT KENYA NEWS</span>
+    </button>
+    <div class="hidden md:block text-muted text-sm">{{ currentDate }}</div>
+    <div class="flex items-center gap-4">
+      <a href="#" class="text-sm font-medium hover:text-white transition-colors hidden sm:block">Our Journalists</a>
+      <button class="border border-accent-primary text-white text-xs font-bold px-3 py-1.5 rounded-full hover:bg-accent-primary transition-colors">Subscribe ▸</button>
+    </div>
+  </div>
+
+  <!-- SECTION 2 — PRIMARY NAVIGATION BAR -->
+  <header class="sticky top-0 z-[1000] h-[60px] bg-[var(--color-bg-deep)] flex items-center justify-between px-4 md:px-6 lg:px-10 border-b border-subtle transition-all duration-300 relative">
+
+    <!-- Left Side -->
+    <button class="flex items-center flex-1 cursor-pointer bg-transparent border-0 p-0 text-left text-white" (click)="closeAuthorProfile()">
+      <span class="font-bold tracking-wider lg:hidden">MKN</span>
+      <span class="font-bold tracking-wider hidden lg:inline-block text-accent-primary flex items-center gap-2 font-['Playfair_Display'] text-lg">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="inline">
+          <path d="M12 2L2 22H22L12 2Z" fill="white"/>
+          <path d="M12 8L7 18H17L12 8Z" fill="var(--color-accent-primary)"/>
+        </svg>
+        MT. KENYA NEWS
+      </span>
+    </button>
+
+    <!-- Centered Navigation -->
+    <nav class="hidden lg:flex items-center justify-center gap-5 h-full absolute left-1/2 -translate-x-1/2">
+      <a href="#" (click)="closeAuthorProfile()" class="h-full flex items-center font-semibold text-sm uppercase tracking-wide border-b-2 border-accent-primary text-accent-primary">Home</a>
+      <a href="#" (click)="closeAuthorProfile()" class="h-full flex items-center font-semibold text-sm uppercase tracking-wide border-b-2 border-transparent hover:text-accent-primary transition-colors">News</a>
+      <a href="#" (click)="closeAuthorProfile()" class="h-full flex items-center font-semibold text-sm uppercase tracking-wide border-b-2 border-transparent hover:text-accent-primary transition-colors">Counties</a>
+      <a href="#" (click)="closeAuthorProfile()" class="h-full flex items-center font-semibold text-sm uppercase tracking-wide border-b-2 border-transparent hover:text-accent-primary transition-colors">Opinion</a>
+
+      <!-- MEGA DROPDOWN TRIGGER -->
+      <div class="relative h-full flex items-center group cursor-pointer" (mouseenter)="megaMenuOpen.set(true)" (mouseleave)="megaMenuOpen.set(false)">
+        <span class="font-semibold text-sm uppercase tracking-wide group-hover:text-accent-primary transition-colors flex items-center gap-1">More <mat-icon class="text-[18px] w-[18px] h-[18px]">arrow_drop_down</mat-icon></span>
+
+        <!-- SECTION 3 — MEGA DROPDOWN MENU -->
+        @if (megaMenuOpen()) {
+          <div class="absolute top-[60px] left-1/2 -translate-x-1/2 w-max min-w-[600px] bg-elevated border-t-[3px] border-accent-primary shadow-2xl p-6 flex gap-12 text-left opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-200 z-[1001]">
+            <div>
+              <h4 class="text-sm uppercase text-accent-primary tracking-widest font-bold mb-4">Quick Links</h4>
+              <ul class="space-y-3 flex flex-col text-sm text-gray-200">
+                <li><a href="#" class="text-accent-primary hover:text-white transition-colors font-bold uppercase tracking-wider flex items-center gap-1.5"><mat-icon class="text-[16px] w-[16px] h-[16px]">menu_book</mat-icon> E-PAPER</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Nairobi Bureau</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Meru Edition</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Nyeri Edition</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Central Kenya</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Coast News</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Diaspora News</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-sm uppercase text-accent-primary tracking-widest font-bold mb-4">Categories</h4>
+              <ul class="space-y-3 flex flex-col text-sm text-gray-200">
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Politics</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Business</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Sports</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Entertainment</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Health</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Crime & Justice</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-sm uppercase text-accent-primary tracking-widest font-bold mb-4">About Us</h4>
+              <ul class="space-y-3 flex flex-col text-sm text-gray-200 mb-6">
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Our Team</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Advertise With Us</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Contact Us</a></li>
+                <li><a href="#" class="hover:text-accent-primary transition-colors">&bull; Careers</a></li>
+              </ul>
+              <h4 class="text-sm uppercase text-accent-primary tracking-widest font-bold mb-4">Social</h4>
+              <div class="flex flex-wrap gap-2">
+                <a href="#" class="w-8 h-8 rounded-full bg-surface flex items-center justify-center hover:bg-white hover:text-black transition-colors"><mat-icon class="text-[18px]">flutter_dash</mat-icon></a>
+                <a href="#" class="w-8 h-8 rounded-full bg-surface flex items-center justify-center hover:bg-white hover:text-black transition-colors"><mat-icon class="text-[18px]">facebook</mat-icon></a>
+                <a href="#" class="w-8 h-8 rounded-full bg-surface flex items-center justify-center hover:bg-white hover:text-black transition-colors"><mat-icon class="text-[18px]">photo_camera</mat-icon></a>
+                <a href="#" class="w-8 h-8 rounded-full bg-surface flex items-center justify-center hover:bg-[red] transition-colors"><mat-icon class="text-[18px]">smart_display</mat-icon></a>
+                <a href="#" class="w-8 h-8 rounded-full bg-surface flex items-center justify-center hover:bg-[#25D366] transition-colors"><mat-icon class="text-[18px]">chat</mat-icon></a>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Utilities added to center -->
+      <div class="w-px h-5 bg-subtle mx-1"></div>
+      <button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[rgba(255,255,255,0.1)] text-gray-300 hover:text-white transition-colors">
+        <mat-icon>search</mat-icon>
+      </button>
+    </nav>
+
+    <!-- Right Utility Icons (Hidden on Desktop since they are centered) -->
+    <div class="flex lg:hidden items-center justify-end gap-2 flex-1">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface text-gray-300 hover:text-white transition-colors">
+        <mat-icon>search</mat-icon>
+      </button>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface transition-colors" (click)="toggleMobileMenu()">
+        <mat-icon>menu</mat-icon>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="fixed inset-0 bg-[var(--color-bg-deep)] z-[2000] flex flex-col transition-transform duration-300"
+    [ngClass]="mobileMenuOpen() ? 'translate-x-0' : 'translate-x-full'">
+    <div class="h-[60px] flex items-center justify-between px-4 border-b border-subtle">
+      <div class="flex items-center gap-2">
+        <span class="font-bold tracking-wider">MENU</span>
+      </div>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface transition-colors" (click)="toggleMobileMenu()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto py-4 px-6 flex flex-col gap-6">
+      <nav class="flex flex-col gap-4">
+        <a href="#" class="text-xl font-bold border-b border-subtle pb-2 text-accent-primary flex items-center gap-2"><mat-icon>menu_book</mat-icon> E-PAPER</a>
+        @for (item of navItems; track item) {
+          <a href="{{item.link}}" class="text-xl font-bold border-b border-subtle pb-2">{{item.name}}</a>
+        }
+      </nav>
+      <div class="mt-auto pt-8 flex gap-4 justify-center pb-8 border-t border-subtle">
+        <!-- Social links for mobile -->
+        <a href="#" class="w-10 h-10 rounded-full bg-surface flex items-center justify-center hover:bg-accent-primary transition-colors"><mat-icon>flutter_dash</mat-icon></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-surface flex items-center justify-center hover:bg-accent-primary transition-colors"><mat-icon>facebook</mat-icon></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-surface flex items-center justify-center hover:bg-accent-primary transition-colors"><mat-icon>smart_display</mat-icon></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 — BREAKING NEWS TICKER -->
+  <div class="h-9 bg-[#1a0000] border-l-[4px] border-accent-live flex overflow-hidden ticker-wrapper items-center group relative">
+    <div class="px-4 font-bold text-sm h-full flex items-center shrink-0 z-10 bg-[#1a0000] isolate">
+      <span class="text-accent-live mr-2">🔴</span> BREAKING <span class="mx-3 text-muted">|</span> <span class="text-xs text-muted mr-3">▶</span>
+    </div>
+    <div class="flex-1 overflow-hidden relative h-full">
+      <div class="absolute whitespace-nowrap h-full flex items-center ticker-content">
+        @for (news of breakingNews; track news) {
+          <span class="text-sm mr-12 hover:underline cursor-pointer">{{ news }}</span>
+        }
+        <!-- Duplicate for continuous scroll -->
+        @for (news of breakingNews; track news) {
+          <span class="text-sm mr-12 hover:underline cursor-pointer">{{ news }}</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-[1280px] mx-auto w-full pb-20">
+
+    @if (selectedArticle(); as article) {
+      <!-- SECTION: DEDICATED ARTICLE DETAIL PAGE WITH DISCUSSION & MODERATION -->
+      <section class="mt-8 mx-4 md:mx-6 xl:mx-0">
+        
+        <!-- Back Navigation Button -->
+        <div class="mb-8 flex items-center justify-between">
+          <button type="button" (click)="closeArticle()" class="flex items-center gap-2 text-sm font-semibold text-muted hover:text-accent-primary transition-colors group cursor-pointer bg-surface border border-subtle px-5 py-2.5 rounded-full shadow-md">
+            <mat-icon class="text-[18px] w-[18px] h-[18px] transition-transform group-hover:-translate-x-1">arrow_back</mat-icon>
+            Back to News Feed
+          </button>
+          <span class="text-xs uppercase tracking-widest text-muted font-mono">Article &bull; Mt Kenya News</span>
+        </div>
+
+        <div class="bg-elevated border border-subtle rounded-[3rem] p-6 md:p-12 mb-12 relative overflow-hidden shadow-2xl text-left animate-fade-in">
+          <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-accent-primary/5 blur-[120px] pointer-events-none"></div>
+          
+          <span class="text-xs uppercase tracking-widest font-mono mb-4 block font-bold" [style.color]="article.color">
+            {{article.category}}
+          </span>
+
+          <h1 class="font-['Playfair_Display'] text-2xl md:text-4xl lg:text-5xl font-black text-white mb-6 leading-tight select-text">
+            {{article.headline}}
+          </h1>
+
+          <!-- Author Info Banner Row -->
+          <div class="flex items-center flex-wrap gap-4 border-b border-[rgba(255,255,255,0.05)] pb-6 mb-8 text-xs text-muted">
+            <button type="button" (click)="openAuthorProfile(article.author, $event); closeArticle()" class="flex items-center gap-2 text-left hover:text-accent-primary group transition-all text-white p-0 bg-transparent border-0 cursor-pointer">
+              <img [src]="getAuthorProfile(article.author).avatar" alt="{{article.author}}" class="w-8 h-8 rounded-full object-cover border border-accent-primary/20">
+              <div>
+                <span class="font-bold block hover:underline">{{article.author}}</span>
+                <span class="text-[10px] text-muted block">{{getAuthorProfile(article.author).role}}</span>
+              </div>
+            </button>
+            <span class="text-subtle">&middot;</span>
+            <span class="flex items-center gap-1 font-mono">
+              <mat-icon class="text-[14px] w-[14px] h-[14px]">access_time</mat-icon>
+              {{article.time}}
+            </span>
+            <span class="text-subtle">&middot;</span>
+            <span class="flex items-center gap-1 font-mono text-[#2ecc71]">
+              <mat-icon class="text-[14px] w-[14px] h-[14px]">verified</mat-icon>
+              Verified Journalist
+            </span>
+          </div>
+
+          <!-- Hero cover photo -->
+          <div class="w-full aspect-[16/9] md:aspect-[21/9] rounded-[2rem] overflow-hidden border border-subtle mb-10 shadow-lg relative">
+            <img [src]="article.image" alt="Article Hero" class="w-full h-full object-cover">
+          </div>
+
+          <!-- Article text block -->
+          <div class="font-sans text-secondary text-base md:text-lg leading-relaxed max-w-3xl mx-auto space-y-6 mb-16 select-text text-left">
+            @for (paragraph of getArticleBody(article.headline, article.category); track paragraph) {
+              <p>{{paragraph}}</p>
+            }
+          </div>
+
+          <!-- SECTION: DISCUSSION / COMMENTS & MODERATION -->
+          <div class="border-t border-[rgba(255,255,255,0.05)] pt-12 mt-12 max-w-3xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+              <div class="flex items-center gap-2 flex-wrap">
+                <mat-icon class="text-accent-primary text-xl">forum</mat-icon>
+                <h2 class="font-['Playfair_Display'] text-xl md:text-2xl font-bold text-white">Reader Discussions</h2>
+                <span class="bg-surface border border-subtle px-2.5 py-1 text-xs font-mono rounded-full text-muted">{{getNormalCommentsCount()}} comments</span>
+              </div>
+
+              <!-- Mod Status CMS switch -->
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] text-muted font-mono uppercase tracking-wider">Editor Controls:</span>
+                <button type="button" (click)="isModerator.set(!isModerator())" 
+                  [class]="'flex items-center gap-1 px-3 py-1.5 text-xs font-bold uppercase rounded-full tracking-wider transition-all border border-subtle ' + 
+                  (isModerator() ? 'bg-accent-primary text-black border-accent-primary shadow-lg shadow-accent-primary/20 font-extrabold cursor-pointer' : 'bg-surface text-muted hover:text-white hover:border-muted cursor-pointer')">
+                  <mat-icon class="text-[14px] w-[14px] h-[14px]">{{isModerator() ? 'shield_person' : 'shield'}}</mat-icon>
+                  {{isModerator() ? 'Editor Access: ON' : 'Editor Access: OFF'}}
+                </button>
+              </div>
+            </div>
+
+            <!-- Moderator Helper Info Panel -->
+            @if (isModerator()) {
+              <div class="bg-accent-primary/10 border border-accent-primary/20 rounded-2xl p-4 mb-8 flex gap-3 text-left">
+                <mat-icon class="text-accent-primary shrink-0">admin_panel_settings</mat-icon>
+                <div class="text-xs">
+                  <h4 class="font-bold text-accent-primary uppercase tracking-wide">Moderator Panel Activated</h4>
+                  <p class="text-muted mt-1 leading-relaxed">As an editor of Mt. Kenya News, you can now moderate discussions. Options to <strong>Pin</strong> helpful feedback, <strong>Approve</strong> flagged/filtered inputs, or <strong>Delete</strong> inappropriate spans are visible on each comment block below.</p>
+                </div>
+              </div>
+            }
+
+            <!-- Write Comment -->
+            <div class="bg-surface border border-subtle rounded-3xl p-5 md:p-6 mb-10 text-left">
+              <h3 class="font-bold text-white text-sm mb-4 flex items-center gap-1.5">
+                <mat-icon class="text-[18px] text-accent-primary">rate_review</mat-icon>
+                Add to the Conversation
+              </h3>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                  <label for="comment-author" class="block text-[10px] font-bold text-muted uppercase tracking-wider mb-2 font-mono">Your Display Name</label>
+                  <input id="comment-author" type="text" [value]="commentNameInput()" (input)="commentNameInput.set($any($event.target).value)" placeholder="e.g. Grace W." 
+                    class="w-full bg-[var(--color-bg-deep)] text-white px-4 py-3 rounded-2xl border border-subtle focus:ring-1 focus:ring-accent-primary focus:border-transparent outline-none text-xs transition-all"/>
+                </div>
+                <div class="flex flex-col justify-end">
+                  <span class="text-[10px] text-muted leading-relaxed hidden md:block">
+                    Join public discussions surrounding regional policies. Content is scanned for links and commercial spam tags.
+                  </span>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="comment-body" class="block text-[10px] font-bold text-muted uppercase tracking-wider mb-2 font-mono">Your Thoughts</label>
+                <textarea id="comment-body" rows="3" [value]="commentTextInput()" (input)="commentTextInput.set($any($event.target).value)" placeholder="Have your say... (Strict moderation is active, mock term scan triggers auto-flags description)" 
+                  class="w-full bg-[var(--color-bg-deep)] text-white px-4 py-3 rounded-2xl border border-subtle focus:ring-1 focus:ring-accent-primary focus:border-transparent outline-none text-xs transition-all resize-none"></textarea>
+              </div>
+
+              <!-- Inline Notifications -->
+              @if (commentError()) {
+                <div class="mb-4 text-xs font-bold text-[#e74c3c] bg-[#e74c3c]/10 border border-[#e74c3c]/20 rounded-xl p-3 flex items-center gap-2">
+                  <mat-icon class="text-[16px] w-[16px] h-[16px]">error_outline</mat-icon>
+                  {{commentError()}}
+                </div>
+              }
+
+              @if (commentNotification()) {
+                <div [class]="'mb-4 text-xs font-semibold rounded-xl p-3 flex items-start gap-2 border ' + 
+                  (commentNotification().includes('flagged') ? 'text-accent-gold bg-accent-gold/10 border-accent-gold/20' : 'text-[#2ecc71] bg-[#2ecc71]/10 border-[#2ecc71]/20')">
+                  <mat-icon class="text-[16px] w-[16px] h-[16px] shrink-0 mt-0.5">{{commentNotification().includes('flagged') ? 'warning' : 'check_circle'}}</mat-icon>
+                  <span>{{commentNotification()}}</span>
+                </div>
+              }
+
+              <div class="flex justify-end">
+                <button type="button" (click)="addComment(article.headline)" class="bg-accent-primary hover:bg-white text-black font-bold px-5 py-2 rounded-full flex items-center gap-1.5 transition-colors cursor-pointer text-xs">
+                  <mat-icon class="text-[16px]">send</mat-icon>
+                  Post Comment
+                </button>
+              </div>
+            </div>
+
+            <!-- Thread Listing -->
+            <div class="space-y-4">
+              @if (getSortedComments().length === 0) {
+                <div class="text-center py-10 bg-surface/35 border border-dashed border-subtle rounded-3xl">
+                  <mat-icon class="text-muted text-3xl mb-1">mark_chat_unread</mat-icon>
+                  <p class="text-muted text-xs">No comments available. Be the first to start discussion!</p>
+                </div>
+              } @else {
+                @for (c of getSortedComments(); track c.id) {
+                  <!-- Card wrapper -->
+                  <div [class]="'bg-surface border rounded-3xl p-5 text-left transition-all relative ' + 
+                    (c.isPinned ? 'border-accent-primary/40 bg-[#1e231d]/20 shadow-md shadow-accent-primary/5' : 'border-subtle hover:bg-elevated/20')">
+                    
+                    @if (c.isPinned) {
+                      <div class="absolute top-5 right-5 text-accent-primary flex items-center gap-1 bg-accent-primary/10 px-2.5 py-1 rounded-full text-[9px] font-bold tracking-wider uppercase font-mono border border-accent-primary/25">
+                        <mat-icon class="text-[12px] w-[12px] h-[12px] flex items-center justify-center font-bold">push_pin</mat-icon>
+                        Pinned by Editor
+                      </div>
+                    }
+
+                    <div class="flex items-start gap-3">
+                      <img [src]="c.avatar" alt="User Avatar" class="w-9 h-9 rounded-full bg-subtle object-cover shrink-0 border border-subtle">
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-1 flex-wrap">
+                          <span class="font-bold text-white text-sm">{{c.author}}</span>
+                          <span class="text-muted text-[10px] font-mono">{{c.timestamp | date:'shortTime'}} &bull; {{c.timestamp | date:'MMM d, y'}}</span>
+                          
+                          @if (c.flagged) {
+                            <span class="bg-[#e74c3c]/10 text-[#e74c3c] border border-[#e74c3c]/20 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider flex items-center gap-0.5">
+                              <mat-icon class="text-[10px] w-[10px] h-[10px]">report</mat-icon>
+                              Auto-Flagged
+                            </span>
+                          }
+                        </div>
+
+                        <!-- Comment content -->
+                        <div class="text-secondary text-sm leading-relaxed mb-4 select-text">
+                          @if (c.flagged && !isModerator()) {
+                            <div class="bg-[#2a1313]/60 border border-[#e74c3c]/20 rounded-2xl p-4 my-1">
+                              <div class="flex items-start gap-2 text-[#e74c3c] text-xs">
+                                <mat-icon class="text-[14px] w-[14px] h-[14px] shrink-0 mt-0.5">warning</mat-icon>
+                                <div>
+                                  <span class="font-bold text-white">This comment was auto-moderated / hidden.</span>
+                                  <p class="mt-0.5 text-muted leading-relaxed">It is currently held in the moderation queue or contains flagged external/promotional keywords under Mount Kenya News policy parameters.</p>
+                                </div>
+                              </div>
+                            </div>
+                          } @else {
+                            <p>{{c.text}}</p>
+                          }
+                        </div>
+
+                        <!-- Action controls -->
+                        <div class="flex items-center justify-between border-t border-[rgba(255,255,255,0.02)] pt-3 flex-wrap gap-2">
+                          <div class="flex items-center gap-2">
+                            <!-- Upvote -->
+                            <button type="button" (click)="upvoteComment(c.id)" class="flex items-center gap-1 text-[11px] text-muted hover:text-accent-primary transition-colors py-1 px-2.5 rounded-full bg-[rgba(255,255,255,0.01)] hover:bg-[rgba(255,255,255,0.05)] border border-transparent hover:border-subtle cursor-pointer">
+                              <mat-icon class="text-[12px] w-[12px] h-[12px]">thumb_up</mat-icon>
+                              <span>{{c.upvotes}} upvotes</span>
+                            </button>
+
+                            <!-- Flag as reader -->
+                            @if (!c.flagged) {
+                              <button type="button" (click)="flagComment(c.id)" class="flex items-center gap-1 text-[11px] text-muted hover:text-[#e74c3c] transition-colors py-1 px-2 rounded-full cursor-pointer bg-transparent border-0">
+                                <mat-icon class="text-[12px] w-[12px] h-[12px]">flag</mat-icon>
+                                Report
+                              </button>
+                            }
+                          </div>
+
+                          <!-- Moderator Options -->
+                          @if (isModerator()) {
+                            <div class="flex items-center gap-1 ml-auto">
+                              <!-- Pin -->
+                              <button type="button" (click)="togglePinComment(c.id)" 
+                                [class]="'flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-lg border transition-all cursor-pointer ' + 
+                                (c.isPinned ? 'text-accent-gold bg-accent-gold/10 border-accent-gold/30' : 'text-muted border-subtle hover:text-accent-gold hover:border-accent-gold/30')">
+                                <mat-icon class="text-[12px] w-[12px] h-[12px]">push_pin</mat-icon>
+                                {{c.isPinned ? 'Unpin' : 'Pin'}}
+                              </button>
+
+                              <!-- Approve -->
+                              @if (c.flagged) {
+                                <button type="button" (click)="approveComment(c.id)" class="flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold text-[#2ecc71] bg-[#2ecc71]/10 border border-[#2ecc71]/20 hover:bg-[#2ecc71]/20 rounded-lg cursor-pointer">
+                                  <mat-icon class="text-[12px] w-[12px] h-[12px]">check_circle</mat-icon>
+                                  Approve
+                                </button>
+                              }
+
+                              <!-- Delete -->
+                              <button type="button" (click)="deleteComment(c.id)" class="flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold text-[#e74c3c] bg-[#e74c3c]/10 border border-[#e74c3c]/20 hover:bg-[#e74c3c]/10 rounded-lg cursor-pointer">
+                                <mat-icon class="text-[12px] w-[12px] h-[12px]">delete</mat-icon>
+                                Delete
+                              </button>
+                            </div>
+                          }
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                }
+              }
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+    } @else {
+      @if (selectedAuthor(); as author) {
+      <!-- SECTION: DEDICATED AUTHOR PROFILE PAGE -->
+      <section class="mt-8 mx-4 md:mx-6 xl:mx-0">
+
+        <!-- Back Navigation Bar -->
+        <div class="mb-8 flex items-center justify-between">
+          <button (click)="closeAuthorProfile()" class="flex items-center gap-2 text-sm font-semibold text-muted hover:text-accent-primary transition-colors group cursor-pointer bg-surface border border-subtle px-5 py-2.5 rounded-full shadow-md">
+            <mat-icon class="text-[18px] w-[18px] h-[18px] transition-transform group-hover:-translate-x-1">arrow_back</mat-icon>
+            Back to News Feed
+          </button>
+          <span class="text-xs uppercase tracking-widest text-muted font-mono">Journalist Portfolio &bull; Mt Kenya News</span>
+        </div>
+
+        <!-- Author Identity Banner Card (Curvy Corners) -->
+        <div class="bg-elevated border border-subtle rounded-[3rem] p-8 md:p-14 mb-12 relative overflow-hidden shadow-2xl">
+          <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-accent-primary/5 blur-[120px] pointer-events-none"></div>
+          <div class="absolute -left-24 -bottom-24 w-96 h-96 rounded-full bg-accent-gold/5 blur-[120px] pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-12">
+
+            <!-- Avatar -->
+            <div class="shrink-0 relative group">
+              <div class="w-32 h-32 md:w-36 md:h-36 rounded-[2.5rem] overflow-hidden border-4 border-accent-primary/20 shadow-xl relative transition-transform duration-300 group-hover:scale-[1.03]">
+                <img [src]="author.avatar" alt="{{author.name}}" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-white/10"></div>
+              </div>
+              <div class="absolute -bottom-2 -right-2 bg-accent-primary text-white p-2 rounded-2xl shadow-lg border border-[#000]">
+                <mat-icon class="text-xs w-[18px] h-[18px] flex items-center justify-center font-bold">verified</mat-icon>
+              </div>
+            </div>
+
+            <!-- Info -->
+            <div class="flex-1 text-center md:text-left">
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-3">
+                <span class="bg-accent-primary/10 text-accent-primary px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full border border-accent-primary/20">
+                  Verified Staff
+                </span>
+                <span class="flex items-center gap-1 text-xs text-muted font-mono bg-surface border border-subtle px-3 py-1 rounded-full">
+                  <mat-icon class="text-[14px] w-[14px] h-[14px]">place</mat-icon>
+                  {{author.location}}
+                </span>
+              </div>
+
+              <h1 class="font-['Playfair_Display'] text-3xl md:text-5xl font-bold text-white mb-2 tracking-wide leading-tight">{{author.name}}</h1>
+              <p class="text-accent-primary font-bold text-lg md:text-xl mb-6 font-mono tracking-tight">{{author.role}}</p>
+
+              <p class="text-secondary text-base md:text-lg leading-relaxed mb-8 max-w-3xl border-l-2 border-accent-primary/30 pl-4 text-left">
+                {{author.bio}}
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs font-bold text-muted uppercase tracking-wider">Contact &amp; Follow:</span>
+                  @if (author.socials?.twitter) {
+                    <a [href]="'https://twitter.com/' + author.socials.twitter" target="_blank" class="w-10 h-10 rounded-full bg-surface hover:bg-[#1DA1F2] hover:text-white transition-colors border border-subtle flex items-center justify-center shadow-md">
+                      <mat-icon class="text-[18px] w-[18px] h-[18px]">flutter_dash</mat-icon>
+                    </a>
+                  }
+                  @if (author.socials?.facebook) {
+                    <a [href]="'https://facebook.com/' + author.socials.facebook" target="_blank" class="w-10 h-10 rounded-full bg-surface hover:bg-[#4267B2] hover:text-white transition-colors border border-subtle flex items-center justify-center shadow-md">
+                      <mat-icon class="text-[18px] w-[18px] h-[18px]">facebook</mat-icon>
+                    </a>
+                  }
+                  @if (author.socials?.instagram) {
+                    <a [href]="'https://instagram.com/' + author.socials.instagram" target="_blank" class="w-10 h-10 rounded-full bg-surface hover:bg-[#C13584] hover:text-white transition-colors border border-subtle flex items-center justify-center shadow-md">
+                      <mat-icon class="text-[18px] w-[18px] h-[18px]">photo_camera</mat-icon>
+                    </a>
+                  }
+                  @if (author.socials?.linkedin) {
+                    <a [href]="'https://linkedin.com/in/' + author.socials.linkedin" target="_blank" class="w-10 h-10 rounded-full bg-surface hover:bg-[#0077B5] hover:text-white transition-colors border border-subtle flex items-center justify-center shadow-md">
+                      <mat-icon class="text-[18px] w-[18px] h-[18px]">work</mat-icon>
+                    </a>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="w-full md:w-auto md:min-w-[200px] bg-surface/50 border border-subtle p-6 rounded-[2rem] flex flex-row md:flex-col justify-around gap-4 shadow-inner text-center">
+              <div>
+                <div class="text-[10px] font-bold text-muted uppercase tracking-widest mb-1 font-mono">Stories</div>
+                <div class="text-2xl font-bold text-accent-primary font-mono">{{author.stats.articles}}</div>
+              </div>
+              <div class="h-8 w-px md:w-full md:h-px bg-subtle"></div>
+              <div>
+                <div class="text-[10px] font-bold text-muted uppercase tracking-widest mb-1 font-mono">Est. Reads</div>
+                <div class="text-2xl font-bold text-white font-mono">{{author.stats.views}}</div>
+              </div>
+              <div class="h-8 w-px md:w-full md:h-px bg-subtle"></div>
+              <div>
+                <div class="text-[10px] font-bold text-muted uppercase tracking-widest mb-1 font-mono">Avg Read</div>
+                <div class="text-2xl font-bold text-[#2ecc71] font-mono">{{author.stats.readTime}}</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Publication list -->
+        <div class="mb-12 border-b border-subtle pb-4 flex items-center justify-between pl-4 border-l-[3px] border-accent-primary">
+          <h2 class="font-['Playfair_Display'] text-2xl md:text-3xl font-bold text-white">LATEST ARTICLES BY {{author.name | uppercase}}</h2>
+          <span class="text-xs text-muted font-mono">{{getArticlesByAuthor(author.name).length}} publications found</span>
+        </div>
+
+        <!-- Articles layout -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          @for (art of getArticlesByAuthor(author.name); track art) {
+            <a href="#" class="news-card bg-surface rounded-[2rem] border border-subtle overflow-hidden flex flex-col group cursor-pointer block shadow-lg">
+              <div class="relative w-full overflow-hidden aspect-[16/9]">
+                <img [src]="art.image" alt="Article Thumbnail" class="card-image w-full h-full object-cover">
+                <div class="absolute top-4 left-4">
+                  <span class="text-[10px] font-bold px-3 py-1 bg-black/75 rounded-full uppercase tracking-wider backdrop-blur-sm self-start" [style.color]="art.color">
+                    {{art.category}}
+                  </span>
+                </div>
+              </div>
+              <div class="p-6 flex-1 flex flex-col text-left">
+                <h3 class="font-bold text-lg leading-snug mb-4 group-hover:text-accent-primary transition-colors line-clamp-2 md:line-clamp-3">
+                  {{art.headline}}
+                </h3>
+                <div class="mt-auto border-t border-[rgba(255,255,255,0.05)] pt-4 flex items-center justify-between text-xs text-muted">
+                  <span class="flex items-center gap-1">
+                    <mat-icon class="text-[14px] w-[14px] h-[14px]">access_time</mat-icon>
+                    {{art.time}}
+                  </span>
+                  <span class="text-accent-primary font-bold flex items-center gap-1 group-hover:gap-2 transition-all">
+                    Read Story
+                    <mat-icon class="text-[14px] w-[14px] h-[14px]">arrow_forward</mat-icon>
+                  </span>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+
+      </section>
+    } @else {
+
+      <!-- SECTION 5 — HERO FEATURED CONTENT BANNER -->
+      <section class="mt-4 md:mt-8 mx-4 md:mx-6 xl:mx-0 flex flex-col md:flex-row h-auto md:h-[480px] bg-surface rounded-[2rem] overflow-hidden border border-subtle">
+        <!-- Show Sidebar -->
+        <aside class="hidden md:flex w-1/4 flex-col border-r border-subtle overflow-y-auto">
+          @for (show of featuredShows; track show) {
+            <a href="#"
+              [ngClass]="show.active ? 'border-l-[3px] border-accent-primary bg-elevated' : 'border-l-[3px] border-transparent hover:bg-elevated'"
+              class="p-4 flex items-center gap-3 transition-colors border-b border-subtle last:border-b-0">
+              <div class="w-10 h-10 rounded-full bg-[var(--color-bg-deep)] overflow-hidden shrink-0">
+                <img [src]="'https://picsum.photos/seed/' + show.name.replace(' ', '') + '/80/80'" alt="{{show.name}}" class="w-full h-full object-cover"/>
+              </div>
+              <span class="font-bold text-sm">{{show.name}}</span>
+            </a>
+          }
+        </aside>
+
+        <!-- Hero Feature Panel -->
+        <div class="w-full md:w-3/4 relative h-[300px] md:h-full group cursor-pointer overflow-hidden">
+          <img src="https://picsum.photos/seed/hero/1400/600" alt="Hero Featured" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-r from-[rgba(0,0,0,0.95)] via-[rgba(0,0,0,0.7)] to-[rgba(0,0,0,0.2)]"></div>
+
+          <div class="absolute inset-0 p-8 md:p-12 flex flex-col justify-end md:justify-center w-full md:w-[80%]">
+            <div class="text-accent-primary text-xs font-bold uppercase tracking-widest mb-3">Featured Series</div>
+            <div class="w-16 h-1 bg-accent-primary mb-6"></div>
+            <h2 class="font-['Playfair_Display'] text-3xl md:text-5xl font-bold leading-tight mb-4 drop-shadow-lg">CENTRAL FOCUS: EPISODE 5</h2>
+            <p class="text-base text-secondary mb-8 line-clamp-2 md:line-clamp-3 w-4/5 text-lg">Exploring development in Mt. Kenya region. We plunge into the new initiatives taken by local municipalities to revitalize agriculture.</p>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+              <button class="bg-accent-primary text-black font-bold py-3 px-7 rounded-full flex items-center justify-center gap-2 hover:bg-white hover:text-black transition-colors"><mat-icon>play_arrow</mat-icon> Watch Episode</button>
+              <button class="border border-white text-white font-bold py-3 px-7 rounded-full flex items-center justify-center gap-2 hover:bg-white hover:text-black transition-colors">Explore All</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6 — LATEST NEWS GRID -->
+      <section class="mt-12 md:mt-16 mx-4 md:mx-6 xl:mx-0">
+        <div class="flex items-center justify-between border-b-[3px] border-[var(--color-bg-surface)] mb-6 md:mb-8 pb-3">
+          <h2 class="font-['Playfair_Display'] text-2xl md:text-3xl font-bold">LATEST NEWS</h2>
+          <a href="#" class="text-sm font-bold text-muted hover:text-accent-primary transition-colors flex items-center gap-1">View All <mat-icon class="text-[16px]">arrow_forward</mat-icon></a>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex gap-2 overflow-x-auto pb-4 mb-6 scrollbar-none hide-scrollbar shrink-0 w-full" style="scrollbar-width: none;">
+          <button class="px-4 py-1.5 rounded-full text-sm font-bold bg-accent-primary text-[var(--color-bg-deep)] shrink-0">All</button>
+          <button class="px-4 py-1.5 rounded-full text-sm font-bold bg-surface text-white hover:bg-elevated shrink-0 transition-colors">Politics</button>
+          <button class="px-4 py-1.5 rounded-full text-sm font-bold bg-surface text-white hover:bg-elevated shrink-0 transition-colors">Business</button>
+          <button class="px-4 py-1.5 rounded-full text-sm font-bold bg-surface text-white hover:bg-elevated shrink-0 transition-colors">Sports</button>
+          <button class="px-4 py-1.5 rounded-full text-sm font-bold bg-surface text-white hover:bg-elevated shrink-0 transition-colors">Entertainment</button>
+          <button class="px-4 py-1.5 rounded-full text-sm font-bold bg-surface text-white hover:bg-elevated shrink-0 transition-colors">Health</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          @for (article of latestNews; track article) {
+            <a href="javascript:void(0)" (click)="openArticle(article, $event)" class="news-card bg-surface rounded-[2rem] border border-subtle overflow-hidden flex flex-col group cursor-pointer block">
+              <div class="relative w-full overflow-hidden aspect-[16/9]">
+                <img [src]="article.image" alt="Article Image" class="card-image w-full h-full object-cover" loading="lazy">
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider self-start mb-3" [style.backgroundColor]="article.color" [style.color]="'white'">{{article.category}}</span>
+                <h3 class="font-bold text-lg leading-snug mb-4 line-clamp-2">{{article.headline}}</h3>
+                <div class="mt-auto border-t border-subtle pt-3 flex items-center justify-between text-xs text-muted">
+                  <div class="flex items-center gap-1.5">
+                    <button (click)="openAuthorProfile(article.author, $event)" class="hover:text-accent-primary hover:underline font-semibold cursor-pointer text-left">{{article.author}}</button>
+                    <span class="text-[16px] leading-[0]">&middot;</span>
+                    <span>{{article.time}}</span>
+                  </div>
+                  <div class="share-icons flex gap-2">
+                    <span class="hover:text-[#1DA1F2] transition-colors"><mat-icon class="text-[16px] w-[16px] h-[16px]">flutter_dash</mat-icon></span>
+                    <span class="hover:text-[#4267B2] transition-colors"><mat-icon class="text-[16px] w-[16px] h-[16px]">facebook</mat-icon></span>
+                    <span class="hover:text-[#25D366] transition-colors"><mat-icon class="text-[16px] w-[16px] h-[16px]">chat</mat-icon></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+ 
+      <!-- SECTION 7 — FEATURED STORY (Large Card) -->
+      <section class="mt-16 mx-4 md:mx-6 xl:mx-0">
+        <a href="javascript:void(0)" (click)="openArticle({
+          headline: 'Government announces new infrastructure plan for Mt. Kenya region — full details',
+          category: 'POLITICS',
+          color: '#3498db',
+          image: 'https://picsum.photos/seed/featured/900/600',
+          author: 'Jane Njeri',
+          time: 'May 18, 2026'
+        }, $event)" class="flex flex-col lg:flex-row w-full rounded-[2rem] overflow-hidden bg-elevated border border-subtle group">
+          <div class="w-full lg:w-1/2 relative min-h-[300px] lg:min-h-[450px] overflow-hidden">
+            <img src="https://picsum.photos/seed/featured/900/600" alt="Featured Story" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+          </div>
+          <div class="w-full lg:w-1/2 p-8 lg:p-16 flex flex-col justify-center">
+            <span class="text-[12px] font-bold px-3 py-1 bg-[#3498db] text-white rounded-full uppercase tracking-wider self-start mb-6">POLITICS</span>
+            <h2 class="font-['Playfair_Display'] text-3xl md:text-4xl font-bold mb-6 group-hover:text-accent-primary transition-colors leading-tight">Government announces new infrastructure plan for Mt. Kenya region — full details</h2>
+            <p class="text-secondary text-lg mb-8 line-clamp-3">The multi-billion shilling project is expected to enhance trade and connectivity across several counties, answering long-standing calls from local business leaders.</p>
+            <div class="flex items-center gap-2 text-sm text-muted mb-6">
+              <span>By</span>
+              <button (click)="openAuthorProfile('Jane Njeri', $event)" class="font-bold text-white hover:text-accent-primary hover:underline cursor-pointer">{{ 'Jane Njeri' }}</button>
+              <span>&middot;</span>
+              <span>May 18, 2026</span>
+            </div>
+            <span class="text-accent-primary font-bold flex items-center gap-1 group-hover:gap-2 transition-all">Read Full Story <mat-icon class="text-[18px]">arrow_forward</mat-icon></span>
+          </div>
+        </a>
+      </section>
+
+      <!-- SECTION 8 — POLITICS ROW -->
+      <section class="mt-16 mx-4 md:mx-6 xl:mx-0">
+        <div class="flex items-center justify-between border-b-[3px] border-surface mb-6 pb-3 pl-4 border-l-[3px] !border-l-[#3498db]">
+          <h2 class="font-['Playfair_Display'] text-2xl font-bold uppercase tracking-wide">POLITICS</h2>
+          <a href="#" class="text-xs font-bold text-muted hover:text-accent-primary transition-colors flex items-center gap-1">More Politics <mat-icon class="text-[16px]">arrow_forward</mat-icon></a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          @for (article of politicsNews; track article) {
+            <a href="javascript:void(0)" (click)="openArticle(article, $event)" class="news-card bg-surface rounded-[2rem] border border-subtle overflow-hidden flex flex-col group cursor-pointer block">
+              <div class="relative w-full overflow-hidden aspect-[16/9]"><img [src]="article.image" alt="" class="card-image w-full h-full object-cover" loading="lazy"></div>
+              <div class="p-5 flex-1 flex flex-col">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase self-start mb-3" [style.backgroundColor]="article.color" [style.color]="'white'">{{article.category}}</span>
+                <h3 class="font-bold text-lg leading-snug mb-4 line-clamp-2">{{article.headline}}</h3>
+                <div class="mt-auto border-t border-subtle pt-3 flex items-center justify-between text-xs text-muted">
+                  <div class="flex items-center gap-1.5">
+                    <button (click)="openAuthorProfile(article.author, $event)" class="hover:text-accent-primary hover:underline font-semibold cursor-pointer text-left">{{article.author}}</button>
+                    <span>&middot;</span>
+                    <span>{{article.time}}</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+
+      <!-- SECTION 9 — BUSINESS ROW -->
+      <section class="mt-16 mx-4 md:mx-6 xl:mx-0">
+        <div class="flex items-center justify-between border-b-[3px] border-surface mb-6 pb-3 pl-4 border-l-[3px] !border-l-[#f39c12]">
+          <h2 class="font-['Playfair_Display'] text-2xl font-bold uppercase tracking-wide">BUSINESS</h2>
+          <a href="#" class="text-xs font-bold text-muted hover:text-accent-primary transition-colors flex items-center gap-1">More Business <mat-icon class="text-[16px]">arrow_forward</mat-icon></a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          @for (article of businessNews; track article) {
+            <a href="javascript:void(0)" (click)="openArticle(article, $event)" class="news-card bg-surface rounded-[2rem] border border-subtle overflow-hidden flex flex-col group cursor-pointer block">
+              <div class="relative w-full overflow-hidden aspect-[16/9]"><img [src]="article.image" alt="" class="card-image w-full h-full object-cover" loading="lazy"></div>
+              <div class="p-5 flex-1 flex flex-col">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase self-start mb-3" [style.backgroundColor]="article.color" [style.color]="'white'">{{article.category}}</span>
+                <h3 class="font-bold text-lg leading-snug mb-4 line-clamp-2">{{article.headline}}</h3>
+                <div class="mt-auto border-t border-subtle pt-3 flex items-center justify-between text-xs text-muted">
+                  <div class="flex items-center gap-1.5">
+                    <button (click)="openAuthorProfile(article.author, $event)" class="hover:text-accent-primary hover:underline font-semibold cursor-pointer text-left">{{article.author}}</button>
+                    <span>&middot;</span>
+                    <span>{{article.time}}</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+
+      <!-- SECTION 10 — OPINION & COMMENTARY -->
+      <section class="mt-16 mx-4 md:mx-6 xl:mx-0 p-6 md:p-10 rounded-[2.5rem] bg-elevated border border-subtle flex flex-col md:flex-row gap-8 lg:gap-12 items-center">
+        <div class="w-full md:w-1/2 lg:w-2/3">
+          <div class="flex items-center gap-3 mb-6">
+            <h2 class="font-['Playfair_Display'] text-2xl font-bold uppercase tracking-wide text-white">OPINION & COMMENTARY</h2>
+            <span class="bg-accent-primary text-[var(--color-bg-deep)] px-2 py-0.5 text-[10px] font-bold rounded-full">EDITORIAL</span>
+          </div>
+          <h3 class="font-['Playfair_Display'] text-3xl md:text-4xl font-bold mb-6 leading-tight">
+            <button type="button" (click)="openArticle({
+              headline: 'The Mt. Kenya Economic Resurgence: Why the New Agriculture Policies Matter',
+              category: 'EDITORIAL',
+              color: 'var(--color-accent-primary)',
+              image: 'https://picsum.photos/seed/opinion1/800/600',
+              author: 'Dr. Samuel Kamau',
+              time: 'May 17, 2026'
+            }, $event)" class="text-left hover:text-accent-primary cursor-pointer transition-colors text-white font-bold block bg-transparent border-0 p-0">
+              The Mt. Kenya Economic Resurgence: Why the New Agriculture Policies Matter
+            </button>
+          </h3>
+          <p class="text-secondary text-lg mb-6 leading-relaxed">As the central region gears up for the next harvest season, looking at the recent shifts in county government allocations provides a promising glimpse into a more sustainable farming future...</p>
+          <div class="flex items-center gap-4">
+            <button class="w-12 h-12 rounded-full overflow-hidden border-2 border-accent-primary cursor-pointer transition-transform hover:scale-105 p-0 bg-transparent" (click)="openAuthorProfile('Dr. Samuel Kamau', $event)">
+              <img src="https://i.pravatar.cc/100?u=kamau" alt="Author" class="w-full h-full object-cover">
+            </button>
+            <div class="flex flex-col text-left">
+              <button (click)="openAuthorProfile('Dr. Samuel Kamau', $event)" class="font-bold text-white text-sm hover:text-accent-primary hover:underline cursor-pointer text-left">Dr. Samuel Kamau</button>
+              <div class="text-xs text-muted">Chief Political Economist</div>
+            </div>
+          </div>
+        </div>
+        <div class="w-full md:w-1/2 lg:w-1/3">
+          <div class="w-full aspect-[4/3] rounded-[2rem] overflow-hidden bg-[var(--color-bg-deep)] relative border border-[rgba(255,255,255,0.1)] group cursor-pointer text-center">
+            <img src="https://picsum.photos/seed/opinion1/800/600" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80" alt="Editorial Image">
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 11 — SPORTS ROW -->
+      <section class="mt-16 mx-4 md:mx-6 xl:mx-0">
+        <div class="flex items-center justify-between border-b-[3px] border-surface mb-6 pb-3 pl-4 border-l-[3px] !border-l-[#2ecc71]">
+          <h2 class="font-['Playfair_Display'] text-2xl font-bold uppercase tracking-wide">SPORTS</h2>
+          <a href="#" class="text-xs font-bold text-muted hover:text-accent-primary transition-colors flex items-center gap-1">More Sports <mat-icon class="text-[16px]">arrow_forward</mat-icon></a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          @for (article of sportsNews; track article) {
+            <a href="javascript:void(0)" (click)="openArticle(article, $event)" class="news-card bg-surface rounded-[2rem] border border-subtle overflow-hidden flex flex-col group cursor-pointer block">
+              <div class="relative w-full overflow-hidden aspect-[16/9]"><img [src]="article.image" alt="" class="card-image w-full h-full object-cover" loading="lazy"></div>
+              <div class="p-5 flex-1 flex flex-col">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase self-start mb-3" [style.backgroundColor]="article.color" [style.color]="'white'">{{article.category}}</span>
+                <h3 class="font-bold text-lg leading-snug mb-4 line-clamp-2">{{article.headline}}</h3>
+                <div class="mt-auto border-t border-subtle pt-3 flex items-center justify-between text-xs text-muted">
+                  <div class="flex items-center gap-1.5">
+                    <button (click)="openAuthorProfile(article.author, $event)" class="hover:text-accent-primary hover:underline font-semibold cursor-pointer text-left">{{article.author}}</button>
+                    <span>&middot;</span>
+                    <span>{{article.time}}</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+
+      <!-- SECTION 12 — IN-DEPTH & INVESTIGATIVE -->
+      <section class="mt-16 mx-4 md:mx-6 xl:mx-0">
+        <div class="flex items-center justify-between border-b-[3px] border-surface mb-6 pb-3 pl-4 border-l-[3px] !border-l-white">
+          <h2 class="font-['Playfair_Display'] text-2xl font-bold uppercase tracking-wide">IN-DEPTH & INVESTIGATIVE</h2>
+          <a href="#" class="text-xs font-bold text-muted hover:text-accent-primary transition-colors flex items-center gap-1">Browse Series <mat-icon class="text-[16px]">arrow_forward</mat-icon></a>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          @for (report of inDepthReports; track report) {
+            <a href="javascript:void(0)" (click)="openArticle({
+              headline: report.title,
+              category: 'IN-DEPTH',
+              color: '#95afc0',
+              image: report.image,
+              author: report.author,
+              time: report.readTime + ' Min Read'
+            }, $event)" class="bg-surface rounded-3xl p-3 md:p-4 hover:bg-elevated transition-colors border border-subtle group block">
+              <div class="aspect-square w-full rounded-[1.5rem] shadow-lg overflow-hidden relative mb-4">
+                <img [src]="report.image" alt="Article Thumbnail" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-bg-deep)]/90 via-transparent to-transparent"></div>
+                <div class="absolute bottom-2 left-2 flex items-center gap-1 text-[10px] font-bold uppercase text-white bg-black/50 px-3 py-1.5 rounded-full backdrop-blur-sm shadow">
+                  <mat-icon class="text-[14px] w-[14px] h-[14px]">menu_book</mat-icon>
+                  {{report.readTime}} MIN READ
+                </div>
+              </div>
+              <h3 class="font-bold text-base line-clamp-2 mb-2 group-hover:text-accent-primary transition-colors leading-snug">{{report.title}}</h3>
+              <div class="pt-2 border-t border-[rgba(255,255,255,0.05)] flex items-center text-xs text-muted">
+                <span class="mr-1">By</span>
+                <button (click)="openAuthorProfile(report.author, $event)" class="font-semibold text-muted hover:text-accent-primary hover:underline cursor-pointer text-left">{{report.author}}</button>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+
+      <!-- SECTION 13 — ENTERTAINMENT ROW -->
+      <section class="mt-16 mx-4 md:mx-6 xl:mx-0">
+        <div class="flex items-center justify-between border-b-[3px] border-surface mb-6 pb-3 pl-4 border-l-[3px] !border-l-[#9b59b6]">
+          <h2 class="font-['Playfair_Display'] text-2xl font-bold uppercase tracking-wide">ENTERTAINMENT</h2>
+          <a href="#" class="text-xs font-bold text-muted hover:text-accent-primary transition-colors flex items-center gap-1">More Entertainment <mat-icon class="text-[16px]">arrow_forward</mat-icon></a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          @for (article of entertainmentNews; track article) {
+            <a href="javascript:void(0)" (click)="openArticle(article, $event)" class="news-card bg-surface rounded-[2rem] border border-subtle overflow-hidden flex flex-col group cursor-pointer block">
+              <div class="relative w-full overflow-hidden aspect-[16/9]"><img [src]="article.image" alt="" class="card-image w-full h-full object-cover" loading="lazy"></div>
+              <div class="p-5 flex-1 flex flex-col">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase self-start mb-3" [style.backgroundColor]="article.color" [style.color]="'white'">{{article.category}}</span>
+                <h3 class="font-bold text-lg leading-snug mb-4 line-clamp-2">{{article.headline}}</h3>
+                <div class="mt-auto border-t border-subtle pt-3 flex items-center justify-between text-xs text-muted">
+                  <div class="flex items-center gap-1.5">
+                    <button (click)="openAuthorProfile(article.author, $event)" class="hover:text-accent-primary hover:underline font-semibold cursor-pointer text-left">{{article.author}}</button>
+                    <span>&middot;</span>
+                    <span>{{article.time}}</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+
+      <!-- SECTION 14 — NEWSLETTER SUBSCRIPTION BANNER -->
+      <section class="mt-20 mx-4 md:mx-6 xl:mx-0 bg-gradient-to-br rounded-[3rem] p-8 md:p-16 text-center shadow-xl relative overflow-hidden"
+        style="background: linear-gradient(135deg, var(--color-bg-elevated) 0%, var(--color-accent-bright) 100%);">
+        <div class="absolute top-0 right-0 p-8 opacity-10">
+          <mat-icon class="w-48 h-48 text-[192px]">email</mat-icon>
+        </div>
+        <div class="relative z-10 max-w-2xl mx-auto">
+          <h2 class="font-['Playfair_Display'] text-3xl md:text-4xl font-bold mb-4 drop-shadow-md">Stay Informed. Stay Ahead.</h2>
+          <p class="text-lg text-white/90 mb-8 max-w-lg mx-auto">Get the latest Mt. Kenya stories, breaking news, and in-depth analysis straight to your inbox.</p>
+          <form class="flex flex-col sm:flex-row max-w-lg mx-auto gap-0 shadow-2xl rounded-full overflow-hidden focus-within:ring-4 focus-within:ring-white/30 transition-all border border-subtle">
+            <input type="email" placeholder="your@email.com" class="flex-1 bg-[var(--color-bg-deep)] text-white px-6 py-4 outline-none">
+            <button type="submit" class="bg-accent-primary hover:bg-white text-[var(--color-bg-deep)] font-bold px-8 py-4 uppercase tracking-wider text-sm transition-colors sm:border-l-0">Subscribe Now &rarr;</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SECTION 15 — HEALTH & SCIENCE ROW -->
+      <section class="mt-16 mx-4 md:mx-6 xl:mx-0">
+        <div class="flex items-center justify-between border-b-[3px] border-surface mb-6 pb-3 pl-4 border-l-[3px] !border-l-[#1abc9c]">
+          <h2 class="font-['Playfair_Display'] text-2xl font-bold uppercase tracking-wide">HEALTH</h2>
+          <a href="#" class="text-xs font-bold text-muted hover:text-accent-primary transition-colors flex items-center gap-1">More Health <mat-icon class="text-[16px]">arrow_forward</mat-icon></a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          @for (article of healthNews; track article) {
+            <a href="javascript:void(0)" (click)="openArticle(article, $event)" class="news-card bg-surface rounded-[2rem] border border-subtle overflow-hidden flex flex-col group cursor-pointer block">
+              <div class="relative w-full overflow-hidden aspect-[16/9]"><img [src]="article.image" alt="" class="card-image w-full h-full object-cover" loading="lazy"></div>
+              <div class="p-5 flex-1 flex flex-col">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase self-start mb-3" [style.backgroundColor]="article.color" [style.color]="'white'">{{article.category}}</span>
+                <h3 class="font-bold text-lg leading-snug mb-4 line-clamp-2">{{article.headline}}</h3>
+                <div class="mt-auto border-t border-subtle pt-3 flex items-center justify-between text-xs text-muted">
+                  <div class="flex items-center gap-1.5">
+                    <button (click)="openAuthorProfile(article.author, $event)" class="hover:text-accent-primary hover:underline font-semibold cursor-pointer text-left">{{article.author}}</button>
+                    <span>&middot;</span>
+                    <span>{{article.time}}</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+
+      <!-- SECTION 15.5 — CRIME ROW -->
+      <section class="mt-16 mx-4 md:mx-6 xl:mx-0">
+        <div class="flex items-center justify-between border-b-[3px] border-surface mb-6 pb-3 pl-4 border-l-[3px] !border-l-[#e74c3c]">
+          <h2 class="font-['Playfair_Display'] text-2xl font-bold uppercase tracking-wide">CRIME & JUSTICE</h2>
+          <a href="#" class="text-xs font-bold text-muted hover:text-accent-primary transition-colors flex items-center gap-1">More Crime <mat-icon class="text-[16px]">arrow_forward</mat-icon></a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          @for (article of crimeNews; track article) {
+            <a href="javascript:void(0)" (click)="openArticle(article, $event)" class="news-card bg-surface rounded-[2rem] border border-subtle overflow-hidden flex flex-col group cursor-pointer block">
+              <div class="relative w-full overflow-hidden aspect-[16/9]"><img [src]="article.image" alt="" class="card-image w-full h-full object-cover" loading="lazy"></div>
+              <div class="p-5 flex-1 flex flex-col">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase self-start mb-3" [style.backgroundColor]="article.color" [style.color]="'white'">{{article.category}}</span>
+                <h3 class="font-bold text-lg leading-snug mb-4 line-clamp-2">{{article.headline}}</h3>
+                <div class="mt-auto border-t border-subtle pt-3 flex items-center justify-between text-xs text-muted">
+                  <div class="flex items-center gap-1.5">
+                    <button (click)="openAuthorProfile(article.author, $event)" class="hover:text-accent-primary hover:underline font-semibold cursor-pointer text-left">{{article.author}}</button>
+                    <span>&middot;</span>
+                    <span>{{article.time}}</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+
+      <!-- SECTION 16 — SOCIAL MEDIA FEED STRIP -->
+      <section class="mt-16 mx-4 md:mx-6 xl:mx-0">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
+          <h2 class="font-['Playfair_Display'] text-xl font-bold uppercase tracking-wide flex items-center gap-3">
+            FOLLOW US
+            <span class="text-sm font-normal text-muted tracking-normal bg-surface px-3 py-1 rounded-full border border-subtle">@mtkenyanews</span>
+          </h2>
+          <div class="flex items-center gap-2">
+            <a href="#" class="w-8 h-8 rounded-full bg-surface flex items-center justify-center hover:bg-[#1DA1F2] hover:text-white transition-colors text-muted"><mat-icon class="text-[16px]">flutter_dash</mat-icon></a>
+            <a href="#" class="w-8 h-8 rounded-full bg-surface flex items-center justify-center hover:bg-[#4267B2] hover:text-white transition-colors text-muted"><mat-icon class="text-[16px]">facebook</mat-icon></a>
+            <a href="#" class="w-8 h-8 rounded-full bg-surface flex items-center justify-center hover:bg-[#C13584] hover:text-white transition-colors text-muted"><mat-icon class="text-[16px]">photo_camera</mat-icon></a>
+            <a href="#" class="w-8 h-8 rounded-full bg-surface flex items-center justify-center hover:bg-[red] hover:text-white transition-colors text-muted"><mat-icon class="text-[16px]">smart_display</mat-icon></a>
+          </div>
+        </div>
+
+        <div class="flex gap-4 overflow-x-auto pb-6 hide-scrollbar cursor-grab active:cursor-grabbing snap-x snap-mandatory" style="scrollbar-width: none;">
+          @for (post of socialPosts; track post) {
+            <a href="#" class="snap-start shrink-0 w-[280px] bg-surface border border-subtle rounded-[2rem] p-5 hover:bg-elevated transition-colors flex flex-col h-[140px] group">
+              <div class="flex items-center gap-2 text-muted mb-3 group-hover:text-white transition-colors">
+                <mat-icon class="text-[18px]">{{post.icon}}</mat-icon>
+                <span class="text-xs font-bold uppercase">{{post.platform}}</span>
+              </div>
+              <p class="text-sm line-clamp-3 leading-relaxed">{{post.text}}</p>
+            </a>
+          }
+        </div>
+      </section>
+    }
+    }
+  </main>
+
+  <!-- SECTION 17 — FOOTER -->
+  <footer class="bg-black pt-16 border-t-[4px] border-accent-primary">
+    <div class="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10">
+      <div class="mb-12">
+        <div class="flex items-center gap-3 mb-2 opacity-90">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 22H22L12 2Z" fill="white"/>
+            <path d="M12 8L7 18H17L12 8Z" fill="var(--color-accent-primary)"/>
+          </svg>
+          <span class="font-bold text-2xl tracking-widest font-[var(--font-display)]">MT KENYA NEWS</span>
+        </div>
+        <p class="italic text-muted font-[var(--font-display)] text-lg">"Truth, Integrity, Excellence"</p>
+      </div>
+
+      <div class="border-t border-[rgba(255,255,255,0.05)] border-b py-10 grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+        <div>
+          <h4 class="text-sm uppercase text-accent-primary tracking-widest font-bold mb-6">Quick Links</h4>
+          <ul class="space-y-4 text-sm text-secondary">
+            <li><a href="#" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">News</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Counties</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Opinion</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">In-Depth</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Archives</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm uppercase text-accent-primary tracking-widest font-bold mb-6">Categories</h4>
+          <ul class="space-y-4 text-sm text-secondary">
+            <li><a href="#" class="hover:text-white transition-colors">Politics</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Business</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Sports</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Entertainment</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Crime</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Health</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm uppercase text-accent-primary tracking-widest font-bold mb-6">Programs</h4>
+          <ul class="space-y-4 text-sm text-secondary">
+            <li><a href="#" class="hover:text-white transition-colors">Meru Voices</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Central Focus</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Health Matters</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Nyeri Today</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Sports Wrap</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm uppercase text-accent-primary tracking-widest font-bold mb-6">Company</h4>
+          <ul class="space-y-4 text-sm text-secondary">
+            <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Our Team</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Advertise</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-accent-primary">Tip Line</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-4 items-center justify-center sm:justify-start mb-8">
+        <a href="#" class="w-12 h-12 rounded-full bg-surface flex items-center justify-center hover:bg-white hover:text-[var(--color-bg-deep)] transition-colors"><mat-icon>flutter_dash</mat-icon></a>
+        <a href="#" class="w-12 h-12 rounded-full bg-surface flex items-center justify-center hover:bg-white hover:text-[var(--color-bg-deep)] transition-colors"><mat-icon>facebook</mat-icon></a>
+        <a href="#" class="w-12 h-12 rounded-full bg-surface flex items-center justify-center hover:bg-white hover:text-[var(--color-bg-deep)] transition-colors"><mat-icon>photo_camera</mat-icon></a>
+        <a href="#" class="w-12 h-12 rounded-full bg-surface flex items-center justify-center hover:bg-white hover:text-[var(--color-bg-deep)] transition-colors"><mat-icon>smart_display</mat-icon></a>
+        <a href="#" class="w-12 h-12 rounded-full bg-surface flex items-center justify-center hover:bg-white hover:text-[var(--color-bg-deep)] transition-colors"><mat-icon>chat</mat-icon></a>
+      </div>
+    </div>
+
+    <div class="bg-surface py-5 mt-4">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-muted uppercase tracking-wider">
+        <p>&copy; 2026 Mount Kenya News</p>
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-secondary">
+          <a href="#" class="hover:text-white transition-colors">Terms</a>
+          <a href="#" class="hover:text-white transition-colors">Privacy</a>
+          <a href="#" class="hover:text-white transition-colors">Blog Rules</a>
+          <a href="#" class="hover:text-white transition-colors">FAQs</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>

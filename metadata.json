@@ -1,0 +1,8 @@
+{
+  "name": "MT Kenya News",
+  "description": "Complete website redesign prototype for MT Kenya News, inspired by premium broadcast news UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

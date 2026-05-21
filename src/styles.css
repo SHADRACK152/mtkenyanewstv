@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg-deep: #000000;
+  --color-bg-surface: #111111;
+  --color-bg-elevated: #1c1c1c;
+  --color-bg-muted: #2d2d2d;
+
+  --color-accent-primary: #2563eb;
+  --color-accent-bright: #3b82f6;
+  --color-accent-live: #e74c3c;
+  --color-accent-gold: #f39c12;
+  --color-accent-blue: #3498db;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #d1d5db;
+  --color-text-muted: #9ca3af;
+  --color-text-inverse: #000000;
+
+  --color-pill-politics: #3498db;
+  --color-pill-sports: #2ecc71;
+  --color-pill-business: #f39c12;
+  --color-pill-entertainment: #9b59b6;
+  --color-pill-health: #1abc9c;
+  --color-pill-crime: #e74c3c;
+  --color-pill-breaking: #c0392b;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Since tailwind v4 handles typography scale out of box, we can just map the custom scales or stick to custom classes if needed, here we'll map them manually as utilities if required, or we can just use tailwind default text sizes which closely match */
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-deep);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .text-xs-custom { font-size: 0.75rem; }
+  .text-sm-custom { font-size: 0.875rem; }
+  .text-base-custom { font-size: 1rem; }
+  .text-lg-custom { font-size: 1.125rem; }
+  .text-xl-custom { font-size: 1.25rem; }
+  .text-2xl-custom { font-size: 1.5rem; }
+  .text-3xl-custom { font-size: 1.875rem; }
+  .text-4xl-custom { font-size: 2.25rem; }
+  .text-5xl-custom { font-size: 3rem; }
+
+  .border-subtle { border-color: var(--border-subtle); }
+  .bg-surface { background-color: var(--color-bg-surface); }
+  .bg-elevated { background-color: var(--color-bg-elevated); }
+  
+  .bg-accent-primary { background-color: var(--color-accent-primary); }
+  .bg-accent-live { background-color: var(--color-accent-live); }
+  
+  .text-accent-primary { color: var(--color-accent-primary); }
+  .text-muted { color: var(--color-text-muted); }
+  .text-secondary { color: var(--color-text-secondary); }
+}
+
+@layer components {
+  .news-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  }
+  .news-card:hover .card-image {
+    transform: scale(1.03);
+  }
+  .news-card:hover .share-icons {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .card-image {
+    transition: transform 0.3s ease;
+  }
+  
+  .share-icons {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  
+  .ticker-content {
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-wrapper:hover .ticker-content {
+    animation-play-state: paused;
+  }
+  
+  .live-badge {
+    animation: pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes ticker {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(231,76,60,0.7); }
+  50%       { opacity: 0.8; box-shadow: 0 0 0 8px rgba(231,76,60,0); }
+}
